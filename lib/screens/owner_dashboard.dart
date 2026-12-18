@@ -3,7 +3,13 @@ import 'package:smart_laundry/widgets/DashboardHeader.dart';
 import 'package:smart_laundry/widgets/SummaryCard.dart';
 
 class OwnerDashboard extends StatelessWidget {
-  const OwnerDashboard({super.key});
+  final VoidCallback onTransaksiBaru;
+
+  const OwnerDashboard({
+    super.key,
+    required this.onTransaksiBaru,
+  });
+  
   @override
   Widget build(BuildContext context) {
     return Column(

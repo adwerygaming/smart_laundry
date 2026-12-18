@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:smart_laundry/models/customer.dart';
+import 'package:smart_laundry/screens/customer_screen.dart';
+import 'package:smart_laundry/screens/transaction_screen.dart';
 
 import 'owner_dashboard.dart';
 import 'staff_dashboard.dart';
@@ -15,12 +18,61 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   int selectedIndex = 0;
 
+  final List<Customer> daftarPelanggan = [
+    const Customer(
+      id: 'P001',
+      nama: 'Nadia Putri',
+      nomorWhatsApp: '081200001234',
+    ),
+
+    const Customer(
+      id: 'P002',
+      nama: 'Budi Santoso',
+      nomorWhatsApp: '081322224567',
+    ),
+
+    const Customer(
+      id: 'P003',
+      nama: 'Siti Amelia',
+      nomorWhatsApp: '081377778888',
+    ),
+
+    const Customer(id: 'UMUM', nama: 'Pelanggan Umum', nomorWhatsApp: ''),
+  ];
+
+  Future<void> transaksiBaru() async {
+    final pelanggan = await Navigator.push<Customer>(
+      context,
+
+      MaterialPageRoute(
+        builder: (context) => CustomerScreen(daftarPelanggan: daftarPelanggan),
+      ),
+    );
+
+    if (!mounted || pelanggan == null) {
+      return;
+    }
+
+    Navigator.push(
+      context,
+
+      MaterialPageRoute(
+        builder: (context) => TransactionScreen(
+          pelanggan: pelanggan,
+          daftarPelanggan: daftarPelanggan,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool isOwner = widget.role == 'Owner';
 
     final List<Widget> pages = [
-      isOwner ? const OwnerDashboard() : const StaffDashboard(),
+      isOwner
+          ? OwnerDashboard(onTransaksiBaru: transaksiBaru)
+          : StaffDashboard(onTransaksiBaru: transaksiBaru),
 
       const Center(child: Text('Halaman Transaksi')),
 

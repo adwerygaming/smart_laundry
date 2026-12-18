@@ -4,7 +4,10 @@ import 'package:smart_laundry/widgets/SummaryCard.dart';
 import 'package:smart_laundry/widgets/TransactionCard.dart';
 
 class StaffDashboard extends StatelessWidget {
-  const StaffDashboard({super.key});
+  final VoidCallback onTransaksiBaru;
+
+  const StaffDashboard({super.key, required this.onTransaksiBaru});
+
   static const List<Map<String, String>> transaksi = [
     {
       'invoice': 'INV-001247',
