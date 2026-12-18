@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:smart_laundry/screens/splash.dart';
+import 'package:smart_laundry/theme/AppTheme.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,9 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Smart Laundry',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: AppTheme.lightTheme,
       home: WelcomeScreen(),
     );
   }

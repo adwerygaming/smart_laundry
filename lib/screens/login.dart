@@ -47,10 +47,19 @@ class _LoginScreenState extends State<LoginScreen> {
     final email = _emailController.text.trim().toLowerCase();
     final password = _passwordController.text.trim().toLowerCase();
 
-    if (email == 'stevi@gmail.com' && password == '12345') {
-      Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => const DashboardScreen()));
+    if (email == 'staff@masdepan.my.id' && password == '12345') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const DashboardScreen(role: 'Staff'),
+        ),
+      );
+      return;
+    } else if (email == 'owner@masdepan.my.id' && password == '12345') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const DashboardScreen(role: 'Owner'),
+        ),
+      );
       return;
     } else {
       setState(() => _credentialsError = 'Email atau kata sandi salah.');
